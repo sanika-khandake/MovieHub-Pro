@@ -1,0 +1,813 @@
+/* =========================================================
+   MOVIEHUB PRO — PREMIUM GLASSMORPHISM NAVBAR
+========================================================= */
+
+.navbar {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% - 34px);
+    max-width: 1550px;
+    min-height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 9px 20px;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255,255,255,0.075),
+            rgba(255,255,255,0.025),
+            rgba(229,9,20,0.045)
+        );
+
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 55px rgba(0,0,0,0.55),
+        inset 0 1px 0 rgba(255,255,255,0.10),
+        inset 0 -1px 0 rgba(255,255,255,0.025);
+
+    overflow: hidden;
+
+    z-index: 9999;
+
+    animation: glassNavbarIn 0.8s ease;
+}
+
+
+/* =========================================================
+   SOFT MOVING GLASS LIGHT
+========================================================= */
+
+.navbar::before {
+    content: "";
+
+    position: absolute;
+
+    width: 420px;
+    height: 180px;
+
+    top: -100px;
+    left: 20%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255,255,255,0.10),
+            rgba(229,9,20,0.06),
+            transparent 70%
+        );
+
+    filter: blur(20px);
+
+    pointer-events: none;
+
+    animation: glassLight 8s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   BOTTOM GLASS GLOW
+========================================================= */
+
+.navbar::after {
+    content: "";
+
+    position: absolute;
+
+    left: 8%;
+    bottom: 0;
+
+    width: 84%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.35),
+            rgba(229,9,20,0.65),
+            rgba(255,255,255,0.35),
+            transparent
+        );
+
+    box-shadow:
+        0 0 8px rgba(229,9,20,0.25);
+
+    animation: glassLine 4s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+    position: relative;
+    z-index: 2;
+
+    color: #ffffff;
+
+    font-size: 29px;
+    font-weight: 800;
+
+    text-decoration: none;
+
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+
+    transition: 0.4s ease;
+}
+
+.logo span {
+    color: #e50914;
+
+    text-shadow:
+        0 0 8px rgba(229,9,20,0.65),
+        0 0 18px rgba(229,9,20,0.30);
+}
+
+.logo:hover {
+    transform:
+        translateY(-2px)
+        perspective(600px)
+        rotateX(5deg);
+
+    text-shadow:
+        0 8px 25px rgba(0,0,0,0.5);
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.navbar ul {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li {
+    position: relative;
+
+    perspective: 700px;
+}
+
+
+/* =========================================================
+   NAV LINKS
+========================================================= */
+
+.navbar ul li a {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 10px 13px;
+
+    color: #bdbdbd;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    border-radius: 10px;
+
+    border: 1px solid transparent;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        border 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Glass hover layer */
+
+.navbar ul li a::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.09),
+            rgba(255,255,255,0.015)
+        );
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    opacity: 0;
+
+    transition: 0.3s ease;
+}
+
+
+/* Small red underline */
+
+.navbar ul li a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 3px;
+
+    width: 0;
+    height: 2px;
+
+    background: #e50914;
+
+    border-radius: 10px;
+
+    transform: translateX(-50%);
+
+    box-shadow:
+        0 0 7px rgba(229,9,20,0.6);
+
+    transition: 0.3s ease;
+}
+
+
+.navbar ul li a:hover {
+    color: #ffffff;
+
+    transform:
+        translateY(-3px)
+        translateZ(15px)
+        rotateX(4deg);
+
+    background:
+        rgba(255,255,255,0.045);
+
+    border-color:
+        rgba(255,255,255,0.13);
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.30);
+}
+
+.navbar ul li a:hover::before {
+    opacity: 1;
+}
+
+.navbar ul li a:hover::after {
+    width: 48%;
+}
+
+
+/* =========================================================
+   LOGIN / SIGNUP
+========================================================= */
+
+.buttons {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-left: 12px;
+}
+
+
+.login-btn,
+.signup-btn {
+    height: 39px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 0 16px;
+
+    border-radius: 11px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: 0.35s ease;
+}
+
+
+/* LOGIN */
+
+.login-btn {
+    color: #eeeeee;
+
+    background:
+        rgba(255,255,255,0.045);
+
+    border:
+        1px solid rgba(255,255,255,0.16);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.07);
+}
+
+.login-btn:hover {
+    color: #ffffff;
+
+    background:
+        rgba(229,9,20,0.08);
+
+    border-color:
+        rgba(229,9,20,0.55);
+
+    transform:
+        translateY(-3px)
+        perspective(600px)
+        rotateX(5deg);
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.35),
+        0 0 15px rgba(229,9,20,0.15);
+}
+
+
+/* =========================================================
+   SIGNUP
+========================================================= */
+
+.signup-btn {
+    position: relative;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(229,9,20,0.95),
+            rgba(160,5,12,0.92)
+        );
+
+    border:
+        1px solid rgba(255,90,95,0.7);
+
+    box-shadow:
+        0 7px 22px rgba(229,9,20,0.20);
+
+    overflow: hidden;
+}
+
+.signup-btn:hover {
+    transform:
+        translateY(-4px)
+        translateZ(18px)
+        perspective(600px)
+        rotateX(5deg);
+
+    box-shadow:
+        0 14px 30px rgba(0,0,0,0.45),
+        0 0 22px rgba(229,9,20,0.35);
+}
+
+
+/* Button shine */
+
+.signup-btn::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 65%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.28),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    transition: 0.7s ease;
+}
+
+.signup-btn:hover::before {
+    left: 140%;
+}
+
+
+/* =========================================================
+   USER MENU
+========================================================= */
+
+.nav-user-menu {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-left: 10px;
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.nav-profile-btn {
+    height: 39px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 0 14px;
+
+    color: #dddddd;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    background:
+        rgba(255,255,255,0.045);
+
+    border:
+        1px solid rgba(255,255,255,0.15);
+
+    border-radius: 11px;
+
+    transition: 0.35s ease;
+}
+
+.nav-profile-btn i {
+    color: #e50914;
+}
+
+.nav-profile-btn:hover {
+    color: #ffffff;
+
+    background:
+        rgba(255,255,255,0.07);
+
+    border-color:
+        rgba(229,9,20,0.55);
+
+    transform:
+        translateY(-3px)
+        perspective(600px)
+        rotateX(5deg);
+
+    box-shadow:
+        0 10px 24px rgba(0,0,0,0.35),
+        0 0 15px rgba(229,9,20,0.15);
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+.nav-logout-btn {
+    height: 39px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 0 14px;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e50914,
+            #a4060e
+        );
+
+    border:
+        1px solid rgba(255,90,95,0.7);
+
+    transition: 0.35s ease;
+}
+
+.nav-logout-btn:hover {
+    transform:
+        translateY(-3px)
+        perspective(600px)
+        rotateX(5deg);
+
+    box-shadow:
+        0 12px 27px rgba(0,0,0,0.45),
+        0 0 20px rgba(229,9,20,0.35);
+}
+
+
+/* =========================================================
+   SETTINGS ICON
+========================================================= */
+
+.nav-user-menu .settings-icon {
+    width: 40px !important;
+    height: 40px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    color: #bdbdbd !important;
+
+    background:
+        rgba(255,255,255,0.045) !important;
+
+    border:
+        1px solid rgba(255,255,255,0.15) !important;
+
+    border-radius: 50% !important;
+
+    font-size: 18px !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        0 8px 20px rgba(0,0,0,0.30);
+
+    transition: 0.45s ease !important;
+}
+
+
+/* IMPORTANT:
+   REMOVE NAVBAR UNDERLINE FROM SETTINGS
+*/
+
+.nav-user-menu .settings-icon::before,
+.nav-user-menu .settings-icon::after {
+    content: none !important;
+    display: none !important;
+}
+
+
+/* Settings hover */
+
+.nav-user-menu .settings-icon:hover {
+    color: #ffffff !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(229,9,20,0.9),
+            rgba(155,5,12,0.9)
+        ) !important;
+
+    border-color:
+        rgba(255,80,85,0.75) !important;
+
+    transform:
+        rotate(90deg)
+        scale(1.08)
+        translateZ(15px) !important;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.45),
+        0 0 22px rgba(229,9,20,0.35) !important;
+}
+
+
+/* =========================================================
+   ENTRY ANIMATION
+========================================================= */
+
+@keyframes glassNavbarIn {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateX(-50%)
+            translateY(-25px)
+            perspective(900px)
+            rotateX(-8deg)
+            scale(0.97);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateX(-50%)
+            translateY(0)
+            perspective(900px)
+            rotateX(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   MOVING LIGHT
+========================================================= */
+
+@keyframes glassLight {
+
+    0%,
+    100% {
+        left: 10%;
+        opacity: 0.35;
+    }
+
+    50% {
+        left: 65%;
+        opacity: 0.8;
+    }
+}
+
+
+/* =========================================================
+   BOTTOM LINE
+========================================================= */
+
+@keyframes glassLine {
+
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scaleX(0.75);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scaleX(1);
+    }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        width: calc(100% - 24px);
+        padding: 8px 14px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .navbar ul {
+        gap: 1px;
+    }
+
+    .navbar ul li a {
+        padding: 9px 8px;
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 750px) {
+
+    .navbar {
+        width: calc(100% - 14px);
+
+        min-height: 60px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 7px;
+
+        padding: 9px;
+
+        border-radius: 15px;
+    }
+
+    .logo {
+        width: 100%;
+
+        text-align: center;
+
+        font-size: 23px;
+    }
+
+    .navbar ul {
+        width: 100%;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+    }
+
+    .navbar ul li a {
+        font-size: 11px;
+
+        padding: 6px 7px;
+    }
+
+    .buttons,
+    .nav-user-menu {
+        margin-left: 0;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 500px) {
+
+    .navbar {
+        top: 6px;
+    }
+
+    .navbar ul li a {
+        font-size: 10px;
+        padding: 5px;
+    }
+
+    .login-btn,
+    .signup-btn {
+        height: 34px;
+
+        padding: 0 10px;
+
+        font-size: 10px;
+    }
+
+    .nav-profile-btn,
+    .nav-logout-btn {
+        width: 37px;
+
+        padding: 0;
+    }
+
+    .nav-profile-btn span,
+    .nav-logout-btn span {
+        display: none;
+    }
+
+    .nav-user-menu .settings-icon {
+        width: 37px !important;
+        height: 37px !important;
+    }
+}

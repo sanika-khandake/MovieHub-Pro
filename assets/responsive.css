@@ -1,0 +1,103 @@
+/* ===========================
+   TABLET
+=========================== */
+
+@media (max-width: 992px){
+
+.container{
+    width:95%;
+}
+
+.movies-container{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.hero-content h1{
+    font-size:40px;
+}
+
+}
+
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media (max-width:768px){
+
+.navbar{
+    flex-direction:column;
+    gap:15px;
+}
+
+.nav-links{
+    flex-direction:column;
+    width:100%;
+    text-align:center;
+}
+
+.movies-container{
+    grid-template-columns:1fr;
+}
+
+.movie-card img{
+    height:280px;
+}
+
+.container{
+    flex-direction:column;
+}
+
+.poster img{
+    width:100%;
+}
+
+.info h1{
+    font-size:30px;
+}
+
+.buttons{
+    flex-direction:column;
+}
+
+.buttons a{
+    width:100%;
+    margin-bottom:10px;
+}
+
+}
+
+
+/* ===========================
+   SMALL MOBILE
+=========================== */
+
+@media (max-width:480px){
+
+h1{
+    font-size:28px;
+}
+
+.hero-content h1{
+    font-size:28px;
+}
+
+.hero-content p{
+    font-size:15px;
+}
+
+.movie-card h2{
+    font-size:20px;
+}
+
+.seats{
+    grid-template-columns:repeat(4,50px);
+}
+
+.seat{
+    width:45px;
+    height:45px;
+    font-size:12px;
+}
+
+}

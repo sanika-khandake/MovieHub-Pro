@@ -1,0 +1,1737 @@
+/* =========================================================
+   MOVIEHUB PRO
+   LUXURY + NETFLIX + REAL CINEMA THEATRE
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050505;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* =========================================================
+   GLOBAL CINEMA BACKGROUND
+========================================================= */
+
+body{
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            rgba(229,9,20,.13),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #090909,
+            #030303 70%
+        );
+}
+
+
+/* =========================================================
+   CINEMA BACKGROUND
+========================================================= */
+
+.cinema-bg{
+    position:fixed;
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:-10;
+}
+
+
+/* dark theatre atmosphere */
+
+.cinema-bg::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        radial-gradient(
+            ellipse at center top,
+            rgba(255,255,255,.07),
+            transparent 45%
+        );
+
+    opacity:.5;
+}
+
+
+/* =========================================================
+   MOVING LIGHT BEAMS
+========================================================= */
+
+.light-beam{
+    position:absolute;
+
+    top:-25%;
+
+    width:240px;
+    height:150%;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.045),
+        transparent
+    );
+
+    filter:blur(8px);
+
+    transform:rotate(22deg);
+
+    opacity:.5;
+}
+
+.beam-one{
+    left:18%;
+
+    animation:
+        beamMove 9s ease-in-out infinite;
+}
+
+.beam-two{
+    right:15%;
+
+    transform:rotate(-22deg);
+
+    animation:
+        beamMoveReverse 11s ease-in-out infinite;
+}
+
+
+@keyframes beamMove{
+
+    0%{
+        transform:translateX(-100px) rotate(22deg);
+        opacity:0;
+    }
+
+    40%{
+        opacity:.5;
+    }
+
+    70%{
+        opacity:.25;
+    }
+
+    100%{
+        transform:translateX(300px) rotate(22deg);
+        opacity:0;
+    }
+}
+
+
+@keyframes beamMoveReverse{
+
+    0%{
+        transform:translateX(100px) rotate(-22deg);
+        opacity:0;
+    }
+
+    40%{
+        opacity:.4;
+    }
+
+    70%{
+        opacity:.2;
+    }
+
+    100%{
+        transform:translateX(-300px) rotate(-22deg);
+        opacity:0;
+    }
+}
+
+
+/* =========================================================
+   FLOATING CINEMA LIGHTS
+========================================================= */
+
+.floating-light{
+    position:absolute;
+
+    width:5px;
+    height:5px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    box-shadow:
+        0 0 12px rgba(255,255,255,.8),
+        0 0 25px rgba(229,9,20,.5);
+
+    opacity:.3;
+}
+
+.light-one{
+    top:30%;
+    left:20%;
+
+    animation:floatLight 7s infinite;
+}
+
+.light-two{
+    top:60%;
+    left:75%;
+
+    animation:floatLight 9s infinite 2s;
+}
+
+.light-three{
+    top:20%;
+    right:20%;
+
+    animation:floatLight 8s infinite 1s;
+}
+
+
+@keyframes floatLight{
+
+    0%,100%{
+        transform:translateY(0);
+        opacity:.15;
+    }
+
+    50%{
+        transform:translateY(-35px);
+        opacity:.5;
+    }
+}
+
+
+/* =========================================================
+   THEATRE CURTAINS
+========================================================= */
+
+.cinema-bg::after,
+.cinema-bg::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    width:95px;
+    height:100%;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #180002 0px,
+            #420006 12px,
+            #690009 22px,
+            #280003 34px,
+            #570007 46px,
+            #190002 60px
+        );
+
+    box-shadow:
+        inset 0 0 30px #000,
+        0 0 35px rgba(0,0,0,.9);
+
+    opacity:.9;
+}
+
+.cinema-bg::before{
+    left:0;
+}
+
+.cinema-bg::after{
+    right:0;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+
+    min-height:100vh;
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:70px;
+
+    padding:
+        150px 10%
+        100px;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.92) 0%,
+            rgba(0,0,0,.72) 42%,
+            rgba(0,0,0,.30) 75%,
+            rgba(0,0,0,.8) 100%
+        );
+}
+
+
+/* =========================================================
+   HERO SPOTLIGHT
+========================================================= */
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:650px;
+    height:650px;
+
+    right:5%;
+    top:5%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(229,9,20,.18),
+            transparent 68%
+        );
+
+    filter:blur(5px);
+
+    animation:
+        heroGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow{
+
+    from{
+        transform:scale(.85);
+        opacity:.5;
+    }
+
+    to{
+        transform:scale(1.15);
+        opacity:1;
+    }
+}
+
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.hero-content{
+
+    position:relative;
+
+    z-index:3;
+
+    max-width:680px;
+
+    animation:
+        heroEnter 1s ease;
+}
+
+
+@keyframes heroEnter{
+
+    from{
+        opacity:0;
+        transform:translateY(45px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* =========================================================
+   HERO TAG
+========================================================= */
+
+.hero-tag{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:
+        8px 15px;
+
+    margin-bottom:22px;
+
+    color:#aaa;
+
+    font-size:12px;
+
+    letter-spacing:2px;
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    background:
+        rgba(255,255,255,.04);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:30px;
+}
+
+.hero-tag span{
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:#e50914;
+
+    box-shadow:
+        0 0 10px #e50914;
+
+    animation:
+        livePulse 1.5s infinite;
+}
+
+@keyframes livePulse{
+
+    0%,100%{
+        opacity:1;
+        transform:scale(1);
+    }
+
+    50%{
+        opacity:.4;
+        transform:scale(1.5);
+    }
+}
+
+
+/* =========================================================
+   HERO TITLE
+========================================================= */
+
+.hero h1{
+
+    font-size:
+        clamp(45px,5.5vw,78px);
+
+    line-height:1.02;
+
+    font-weight:800;
+
+    letter-spacing:-2px;
+
+    text-transform:uppercase;
+
+    text-shadow:
+        0 15px 40px rgba(0,0,0,.9);
+}
+
+
+.hero h1 strong{
+
+    display:block;
+
+    color:#e50914;
+
+    font-weight:800;
+
+    text-shadow:
+        0 0 20px rgba(229,9,20,.35),
+        0 0 50px rgba(229,9,20,.15);
+}
+
+
+/* =========================================================
+   HERO PARAGRAPH
+========================================================= */
+
+.hero-content > p{
+
+    margin-top:25px;
+
+    max-width:600px;
+
+    color:#aaa;
+
+    font-size:16px;
+
+    line-height:1.8;
+}
+
+
+/* =========================================================
+   HERO BUTTONS
+========================================================= */
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:14px;
+
+    margin-top:35px;
+
+    flex-wrap:wrap;
+}
+
+.primary-btn,
+.secondary-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    padding:
+        14px 23px;
+
+    border-radius:7px;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    transition:
+        .35s ease;
+
+}
+
+
+/* primary */
+
+.primary-btn{
+
+    color:#fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e50914,
+            #a4060d
+        );
+
+    box-shadow:
+        0 10px 30px rgba(229,9,20,.25);
+}
+
+.primary-btn:hover{
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+        0 15px 35px rgba(229,9,20,.45);
+}
+
+
+/* secondary */
+
+.secondary-btn{
+
+    color:#ddd;
+
+    border:
+        1px solid rgba(255,255,255,.2);
+
+    background:
+        rgba(255,255,255,.05);
+
+    backdrop-filter:blur(10px);
+}
+
+.secondary-btn:hover{
+
+    color:#fff;
+
+    border-color:#e50914;
+
+    background:
+        rgba(229,9,20,.1);
+
+    transform:
+        translateY(-5px);
+}
+
+
+/* =========================================================
+   HERO STATS
+========================================================= */
+
+.hero-stats{
+
+    display:flex;
+
+    gap:35px;
+
+    margin-top:45px;
+
+    padding-top:25px;
+
+    border-top:
+        1px solid rgba(255,255,255,.1);
+
+    width:max-content;
+}
+
+.hero-stats div{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.hero-stats strong{
+
+    font-size:22px;
+
+    color:#fff;
+}
+
+.hero-stats span{
+
+    font-size:13px;
+
+    color:#777;
+
+    margin-top:3px;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+}
+
+
+/* =========================================================
+   HERO POSTER
+========================================================= */
+
+.hero-poster{
+
+    position:relative;
+
+    width:320px;
+
+    min-width:320px;
+
+    transform:
+        perspective(1000px)
+        rotateY(-10deg)
+        rotateX(2deg);
+
+    animation:
+        posterFloat 5s ease-in-out infinite;
+
+    z-index:2;
+}
+
+
+@keyframes posterFloat{
+
+    0%,100%{
+        transform:
+            perspective(1000px)
+            rotateY(-10deg)
+            rotateX(2deg)
+            translateY(0);
+    }
+
+    50%{
+        transform:
+            perspective(1000px)
+            rotateY(-6deg)
+            rotateX(2deg)
+            translateY(-12px);
+    }
+}
+
+
+/* poster glow */
+
+.poster-glow{
+
+    position:absolute;
+
+    inset:-30px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(229,9,20,.35),
+            transparent 65%
+        );
+
+    filter:blur(25px);
+
+    z-index:-1;
+}
+
+
+.hero-poster img{
+
+    display:block;
+
+    width:100%;
+
+    height:460px;
+
+    object-fit:cover;
+
+    border-radius:10px;
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        -25px 30px 60px rgba(0,0,0,.9),
+        0 0 30px rgba(229,9,20,.15);
+}
+
+
+/* poster bottom */
+
+.poster-info{
+
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    padding:50px 22px 20px;
+
+    border-radius:
+        0 0 10px 10px;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(0,0,0,.95)
+        );
+}
+
+.poster-info span{
+
+    color:#e50914;
+
+    font-size:12px;
+
+    letter-spacing:2px;
+
+    font-weight:700;
+}
+
+.poster-info h3{
+
+    font-size:30px;
+
+    margin-top:3px;
+}
+
+.poster-info p{
+
+    color:#aaa;
+
+    font-size:13px;
+}
+
+
+/* =========================================================
+   MOVIES
+========================================================= */
+
+.movies{
+
+    position:relative;
+
+    padding:
+        110px 8%;
+
+    background:
+        linear-gradient(
+            180deg,
+            #070707,
+            #0b0b0b
+        );
+}
+
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.section-heading{
+
+    max-width:1200px;
+
+    margin:
+        0 auto 45px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:end;
+}
+
+.section-heading.center{
+
+    justify-content:center;
+
+    text-align:center;
+}
+
+.small-title{
+
+    display:block;
+
+    color:#e50914;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    letter-spacing:3px;
+
+    margin-bottom:7px;
+}
+
+.section-heading h2{
+
+    font-size:38px;
+
+    font-weight:800;
+
+    letter-spacing:-1px;
+}
+
+.section-heading > a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#aaa;
+
+    font-size:13px;
+
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+.section-heading > a:hover{
+
+    color:#e50914;
+
+    transform:
+        translateX(5px);
+}
+
+
+/* =========================================================
+   MOVIE GRID
+========================================================= */
+
+.movie-container{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:28px;
+}
+
+
+/* =========================================================
+   MOVIE CARD
+========================================================= */
+
+.movie-card{
+
+    position:relative;
+
+    padding:7px;
+
+    border-radius:13px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.10),
+            rgba(255,255,255,.025)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.65);
+
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease,
+        border-color .45s ease;
+
+    overflow:hidden;
+}
+
+.movie-card:hover{
+
+    transform:
+        translateY(-12px)
+        perspective(900px)
+        rotateX(2deg);
+
+    border-color:
+        rgba(229,9,20,.55);
+
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.8),
+        0 0 25px rgba(229,9,20,.12);
+}
+
+
+/* =========================================================
+   POSTER
+========================================================= */
+
+.poster{
+
+    position:relative;
+
+    height:390px;
+
+    overflow:hidden;
+
+    border-radius:9px;
+}
+
+.poster img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    display:block;
+
+    transition:
+        transform .6s ease,
+        filter .6s ease;
+}
+
+.movie-card:hover .poster img{
+
+    transform:scale(1.08);
+
+    filter:
+        brightness(.65)
+        contrast(1.08);
+}
+
+
+/* =========================================================
+   POSTER OVERLAY
+========================================================= */
+
+.poster-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+        rgba(0,0,0,.35);
+
+    opacity:0;
+
+    transition:.4s;
+}
+
+.movie-card:hover .poster-overlay{
+
+    opacity:1;
+}
+
+.poster-overlay a{
+
+    width:55px;
+    height:55px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    color:#fff;
+
+    font-size:50px;
+
+    text-decoration:none;
+
+    transform:scale(.7);
+
+    transition:.4s;
+}
+
+.movie-card:hover .poster-overlay a{
+
+    transform:scale(1);
+}
+
+
+/* =========================================================
+   RATING
+========================================================= */
+
+.rating{
+
+    position:absolute;
+
+    top:12px;
+    right:12px;
+
+    padding:
+        6px 10px;
+
+    border-radius:5px;
+
+    background:
+        rgba(0,0,0,.75);
+
+    backdrop-filter:blur(10px);
+
+    color:#fff;
+
+    font-size:13px;
+
+    font-weight:700;
+}
+
+.rating i{
+
+    color:#ffc107;
+
+    margin-right:3px;
+}
+
+
+/* =========================================================
+   MOVIE INFO
+========================================================= */
+
+.movie-info{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:
+        18px 8px 12px;
+}
+
+.movie-info h3{
+
+    font-size:18px;
+
+    font-weight:700;
+}
+
+.movie-info p{
+
+    color:#777;
+
+    font-size:12px;
+
+    margin-top:4px;
+}
+
+.price{
+
+    color:#e50914;
+
+    font-size:15px;
+
+    font-weight:700;
+}
+
+
+/* =========================================================
+   BOOK BUTTON
+========================================================= */
+
+.book-button{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin:
+        0 8px 8px;
+
+    padding:
+        11px 14px;
+
+    border-radius:7px;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    background:
+        #e50914;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    transition:.3s;
+}
+
+.book-button:hover{
+
+    background:#ff1722;
+
+    box-shadow:
+        0 8px 20px rgba(229,9,20,.3);
+}
+
+
+/* =========================================================
+   EXPERIENCE SECTION
+========================================================= */
+
+.experience{
+
+    position:relative;
+
+    display:grid;
+
+    grid-template-columns:
+        1.1fr 1fr;
+
+    gap:80px;
+
+    align-items:center;
+
+    padding:
+        120px 10%;
+
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            rgba(229,9,20,.10),
+            transparent 40%
+        ),
+        #080808;
+
+    overflow:hidden;
+}
+
+
+.experience::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:500px;
+    height:500px;
+
+    left:-250px;
+
+    top:20%;
+
+    border-radius:50%;
+
+    background:
+        rgba(229,9,20,.06);
+
+    filter:blur(80px);
+}
+
+
+/* =========================================================
+   EXPERIENCE CONTENT
+========================================================= */
+
+.experience-content{
+
+    position:relative;
+
+    z-index:2;
+}
+
+.experience-content h2{
+
+    margin-top:10px;
+
+    font-size:
+        clamp(35px,4vw,55px);
+
+    line-height:1.1;
+
+    font-weight:800;
+}
+
+.experience-content h2 span{
+
+    color:#e50914;
+
+    display:block;
+}
+
+.experience-content p{
+
+    max-width:560px;
+
+    color:#999;
+
+    font-size:14px;
+
+    line-height:1.9;
+
+    margin:
+        25px 0;
+}
+
+.experience-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:
+        13px 20px;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    border-radius:7px;
+
+    background:
+        rgba(255,255,255,.04);
+
+    transition:.3s;
+}
+
+.experience-btn:hover{
+
+    background:#e50914;
+
+    border-color:#e50914;
+
+    transform:
+        translateY(-4px);
+}
+
+
+/* =========================================================
+   EXPERIENCE CARDS
+========================================================= */
+
+.experience-cards{
+
+    display:grid;
+
+    gap:15px;
+}
+
+.experience-card{
+
+    position:relative;
+
+    padding:
+        25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.07),
+            rgba(255,255,255,.025)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    border-radius:10px;
+
+    transition:.4s;
+
+    overflow:hidden;
+}
+
+.experience-card:hover{
+
+    transform:
+        translateX(8px);
+
+    border-color:
+        rgba(229,9,20,.5);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.5);
+}
+
+.experience-card i{
+
+    color:#e50914;
+
+    font-size:25px;
+
+    margin-bottom:13px;
+}
+
+.experience-card h3{
+
+    font-size:16px;
+
+    margin-bottom:7px;
+}
+
+.experience-card p{
+
+    color:#777;
+
+    font-size:13px;
+
+    line-height:1.7;
+}
+
+
+/* =========================================================
+   REVIEWS
+========================================================= */
+
+.reviews{
+
+    padding:
+        110px 8%;
+
+    background:#050505;
+}
+
+.review-container{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:22px;
+}
+
+.review-card{
+
+    position:relative;
+
+    padding:30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #151515,
+            #090909
+        );
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    border-radius:12px;
+
+    transition:.4s;
+}
+
+.review-card:hover{
+
+    transform:
+        translateY(-8px);
+
+    border-color:
+        rgba(229,9,20,.45);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.7);
+}
+
+.quote{
+
+    position:absolute;
+
+    top:15px;
+    right:22px;
+
+    color:#e50914;
+
+    font-size:45px;
+
+    line-height:1;
+
+    opacity:.35;
+}
+
+.stars{
+
+    color:#ffc107;
+
+    font-size:14px;
+
+    margin-bottom:18px;
+}
+
+.review-card p{
+
+    color:#999;
+
+    font-size:13px;
+
+    line-height:1.8;
+
+    margin-bottom:22px;
+}
+
+.review-user{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+.review-user img{
+
+    width:45px;
+    height:45px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:
+        2px solid #e50914;
+}
+
+.review-user h4{
+
+    font-size:18px;
+}
+
+.review-user span{
+
+    color:#666;
+
+    font-size:13px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1000px){
+
+    .hero{
+
+        padding-left:8%;
+        padding-right:8%;
+    }
+
+    .hero-poster{
+
+        width:260px;
+        min-width:260px;
+    }
+
+    .movie-container{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .experience{
+
+        grid-template-columns:1fr;
+
+        gap:50px;
+    }
+
+    .review-container{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+
+@media(max-width:700px){
+
+    .cinema-bg::before,
+    .cinema-bg::after{
+
+        width:35px;
+    }
+
+    .hero{
+
+        min-height:auto;
+
+        padding:
+            140px 7% 80px;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:60px;
+    }
+
+    .hero h1{
+
+        font-size:42px;
+    }
+
+    .hero-poster{
+
+        width:240px;
+
+        min-width:240px;
+
+        align-self:center;
+    }
+
+    .hero-poster img{
+
+        height:300px;
+    }
+
+    .hero-stats{
+
+        gap:40px;
+    }
+
+    .movie-container{
+
+        grid-template-columns:1fr;
+    }
+
+    .section-heading{
+
+        align-items:flex-start;
+
+        flex-direction:column;
+
+        gap:15px;
+    }
+
+    .experience{
+
+        padding:
+            80px 7%;
+    }
+
+    .review-container{
+
+        grid-template-columns:1fr;
+    }
+
+    .section-heading h2{
+
+        font-size:30px;
+    }
+}
+@media(max-width:900px){
+    .review-container{
+        grid-template-columns:1fr;
+    }
+}
+/* ================= FOOTER ================= */
+
+.footer{
+
+    margin-top:0px;
+    background:#0f0f0f;
+    border-top:1px solid rgba(255,255,255,.1);
+
+}
+
+.footer-container{
+
+    width:90%;
+   
+    margin:auto;
+    padding:50px 0;
+
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:4px;
+
+}
+
+.footer-box h2{
+
+    font-size:40px;
+    margin-bottom:40px;
+
+}
+
+.footer-box h2 span{
+
+    color:#e50914;
+
+}
+
+.footer-box h3{
+
+    margin-bottom:30px;
+
+}
+
+.footer-box p{
+
+    color:#ccc;
+    line-height:1.8;
+
+}
+
+.footer-box a{
+
+    display:block;
+    color:#ddd;
+    text-decoration:none;
+    margin-bottom:17px;
+    transition:.3s;
+
+}
+
+.footer-box a:hover{
+
+    color:#e50914;
+    padding-left:8px;
+
+}
+
+.social-icons{
+
+    display:flex;
+    gap:18px;
+
+}
+
+.social-icons a{
+
+    width:45px;
+    height:45px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#222;
+    color:white;
+    font-size:18px;
+    transition:.3s;
+
+}
+
+.social-icons a:hover{
+
+    background:#e50914;
+    transform:translateY(-5px);
+
+}
+
+.footer-bottom{
+
+    text-align:center;
+    padding:20px;
+    border-top:1px solid rgba(255,255,255,.1);
+    color:#aaa;
+
+}
+
+@media(max-width:900px){
+
+    .footer-container{
+
+        grid-template-columns:1fr;
+        text-align:center;
+
+    }
+
+    .social-icons{
+
+        justify-content:center;
+
+    }
+
+}
+.movie-btn{
+    color: rgb(207, 19, 19);
+    
+}
