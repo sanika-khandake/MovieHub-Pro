@@ -1735,3 +1735,43 @@ body{
     color: rgb(207, 19, 19);
     
 }
+
+
+
+
+.login-success {
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(8, 247, 96, 0.6);
+    color: #6ee7a0;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    z-index: 9999;
+    animation: loginMessage 3s ease forwards;
+}
+
+@keyframes loginMessage {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+    }
+
+    15% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+        visibility: hidden;
+    }
+}

@@ -7,6 +7,9 @@ $leo = $conn->query("SELECT id FROM movies WHERE title = 'Leo' LIMIT 1")->fetch_
 $kalki = $conn->query("SELECT id FROM movies WHERE title = 'Kalki 2898 AD' LIMIT 1")->fetch_assoc();
 
 $pushpa = $conn->query("SELECT id FROM movies WHERE title = 'Pushpa 2' LIMIT 1")->fetch_assoc();
+if (isset($_GET['login']) && $_GET['login'] === 'success') {
+    $loginSuccess = "Login successful!";
+}
 
 ?>
 <!DOCTYPE html>
@@ -34,6 +37,13 @@ $pushpa = $conn->query("SELECT id FROM movies WHERE title = 'Pushpa 2' LIMIT 1")
 <body>
 
     <?php include 'includes/navbar.php'; ?>
+    <?php if (!empty($loginSuccess)): ?>
+
+        <div class="login-success">
+            <?php echo htmlspecialchars($loginSuccess); ?>
+        </div>
+
+    <?php endif; ?>
 
 
     <!-- =====================================================

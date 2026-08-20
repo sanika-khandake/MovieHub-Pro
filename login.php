@@ -21,6 +21,15 @@ if ($conn->connect_error) {
 }
 
 $error = "";
+$success = "";
+
+if (isset($_GET['login']) && $_GET['login'] === 'success') {
+    $success = "Login successful!";
+}
+
+if (isset($_GET['logout']) && $_GET['logout'] === 'success') {
+    $success = "Logout successful!";
+}
 
 /* =========================
    LOGIN
@@ -102,7 +111,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     $_SESSION["user_name"] = $user["name"];
                     $_SESSION["user_email"] = $user["email"];
 
-                    header("Location: index.php");
+                    header("Location: index.php?login=success");
                     exit();
 
                 } else {
